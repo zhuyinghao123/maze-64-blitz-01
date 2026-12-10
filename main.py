@@ -1,3 +1,5 @@
+# Entry point reads MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR, exactly as
+# the kit expects, and writes one .out file per input file.
 import os
 
 # Bidirectional level-by-level BFS on a flat grid padded with walls.
@@ -35,6 +37,7 @@ def solve_maze(rows, R, C):
     de[e] = 0
     fs = [s]
     fe = [e]
+    # alternate one level at a time from each side
     while fs and fe:
         # expand S side one level
         L = ds[fs[0]]
