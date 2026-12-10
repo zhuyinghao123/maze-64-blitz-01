@@ -1,5 +1,3 @@
-# Entry point reads MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR, exactly as
-# the kit expects, and writes one .out file per input file.
 import os
 
 # Bidirectional level-by-level BFS on a flat grid padded with walls.
@@ -37,24 +35,54 @@ def solve_maze(rows, R, C):
     de[e] = 0
     fs = [s]
     fe = [e]
-    # alternate one level at a time from each side
     while fs and fe:
-        # expand S side one level
+        # expand S side one level (neighbours inlined, no tuple)
         L = ds[fs[0]]
+        L1 = L + 1
         nxt = []
         app = nxt.append
         best = -1
         for u in fs:
-            for v in (u - 1, u + 1, u - W, u + W):
-                mv = mark[v]
-                if mv == 0:
-                    mark[v] = 1
-                    ds[v] = L + 1
-                    app(v)
-                elif mv == 2:
-                    c = L + 1 + de[v]
-                    if best < 0 or c < best:
-                        best = c
+            v = u - 1
+            mv = mark[v]
+            if mv == 0:
+                mark[v] = 1
+                ds[v] = L1
+                app(v)
+            elif mv == 2:
+                c = L1 + de[v]
+                if best < 0 or c < best:
+                    best = c
+            v = u + 1
+            mv = mark[v]
+            if mv == 0:
+                mark[v] = 1
+                ds[v] = L1
+                app(v)
+            elif mv == 2:
+                c = L1 + de[v]
+                if best < 0 or c < best:
+                    best = c
+            v = u - W
+            mv = mark[v]
+            if mv == 0:
+                mark[v] = 1
+                ds[v] = L1
+                app(v)
+            elif mv == 2:
+                c = L1 + de[v]
+                if best < 0 or c < best:
+                    best = c
+            v = u + W
+            mv = mark[v]
+            if mv == 0:
+                mark[v] = 1
+                ds[v] = L1
+                app(v)
+            elif mv == 2:
+                c = L1 + de[v]
+                if best < 0 or c < best:
+                    best = c
         if best >= 0:
             return best
         fs = nxt
@@ -62,20 +90,51 @@ def solve_maze(rows, R, C):
             return -1
         # expand E side one level
         L = de[fe[0]]
+        L1 = L + 1
         nxt = []
         app = nxt.append
         best = -1
         for u in fe:
-            for v in (u - 1, u + 1, u - W, u + W):
-                mv = mark[v]
-                if mv == 0:
-                    mark[v] = 2
-                    de[v] = L + 1
-                    app(v)
-                elif mv == 1:
-                    c = L + 1 + ds[v]
-                    if best < 0 or c < best:
-                        best = c
+            v = u - 1
+            mv = mark[v]
+            if mv == 0:
+                mark[v] = 2
+                de[v] = L1
+                app(v)
+            elif mv == 1:
+                c = L1 + ds[v]
+                if best < 0 or c < best:
+                    best = c
+            v = u + 1
+            mv = mark[v]
+            if mv == 0:
+                mark[v] = 2
+                de[v] = L1
+                app(v)
+            elif mv == 1:
+                c = L1 + ds[v]
+                if best < 0 or c < best:
+                    best = c
+            v = u - W
+            mv = mark[v]
+            if mv == 0:
+                mark[v] = 2
+                de[v] = L1
+                app(v)
+            elif mv == 1:
+                c = L1 + ds[v]
+                if best < 0 or c < best:
+                    best = c
+            v = u + W
+            mv = mark[v]
+            if mv == 0:
+                mark[v] = 2
+                de[v] = L1
+                app(v)
+            elif mv == 1:
+                c = L1 + ds[v]
+                if best < 0 or c < best:
+                    best = c
         if best >= 0:
             return best
         fe = nxt
